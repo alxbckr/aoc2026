@@ -20,3 +20,4 @@ tasks:
       - mv day{{.day}}/day00.go day{{.day}}/day{{.day}}.go
       - mv day{{.day}}/day00_test.go day{{.day}}/day{{.day}}_test.go
       - "true > day{{.day}}/input.txt"
+      - "true > day{{.day}}/input-demo.txt"

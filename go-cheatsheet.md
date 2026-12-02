@@ -2,38 +2,26 @@
 
 ---
 
-## 0. Project Structure & Commands
-
-```
-aoc2026/
-├── go.mod
-├── go-cheatsheet.md
-├── day01/
-│   ├── main.go
-│   ├── main_test.go
-│   └── input.txt
-├── day02/
-│   └── ...
-```
+## 0. Commands
 
 ```bash
 # Init (once)
 go mod init aoc2026
 
 # Run a day
-go run ./day01
+task run day=01
 
 # Test a day
-go test ./day01
+task test day=01
 
 # Test a day (verbose)
-go test -v ./day01
+cd day01 && go test -v ./day01
 
 # Test all days
 go test ./...
 
 # Run a specific test by name
-go test -run TestPart1 ./day01
+cd day01 && go test -run TestPart1 ./day01
 ```
 
 ---
