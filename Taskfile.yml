@@ -6,6 +6,8 @@ vars:
 tasks:
   run:
     dir: day{{.day}}
+    env:
+      GOAMD64: v3
     cmds:
       - go run .
 

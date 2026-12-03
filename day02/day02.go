@@ -99,18 +99,22 @@ func solveInstructionsP2(input string) int {
 }
 
 func solvePart1(filename string) int {
-	return solveInstructionsP1(parseFile(filename))
+	input := parseFile(filename)
+	start := time.Now()
+	ans := solveInstructionsP1(input)
+	fmt.Println("Part 1 took:", time.Since(start))
+	return ans
 }
 
 func solvePart2(filename string) int {
-	return solveInstructionsP2(parseFile(filename))
+	input := parseFile(filename)
+	start := time.Now()
+	ans := solveInstructionsP2(input)
+	fmt.Println("Part 2 took:", time.Since(start))
+	return ans
 }
 
 func main() {
-	start := time.Now()
 	fmt.Println("Answer for part 1:", solvePart1("input.txt"))
-	fmt.Println("Elapsed:", time.Since(start))
-	start = time.Now()
 	fmt.Println("Answer for part 2:", solvePart2("input.txt"))
-	fmt.Println("Elapsed:", time.Since(start))
 }
