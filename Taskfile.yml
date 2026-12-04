@@ -14,7 +14,7 @@ tasks:
   test:
     dir: day{{.day}}
     cmds:
-      - go test ./...
+      - go test -v ./...
 
   create:
     cmds:
