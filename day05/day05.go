@@ -92,7 +92,7 @@ func iterateButtons(pressed []Button, buttons []Button, curValue int, numbers ma
 	}
 }
 
-func iterateButtons2(pressed []Button, buttons []Button, curValue int, seen map[int][]Button, numbers map[int]struct{}) {
+func iterateButtons2(buttons []Button, curValue int, seen map[int][]Button, numbers map[int]struct{}) {
 	numbers[curValue] = struct{}{}
 
 	for _, b := range buttons {
@@ -110,7 +110,7 @@ func iterateButtons2(pressed []Button, buttons []Button, curValue int, seen map[
 			}
 		}
 		seen[curValue] = append(seen[curValue], b)
-		iterateButtons2(append(pressed, b), buttons, mod, seen, numbers)
+		iterateButtons2(buttons, mod, seen, numbers)
 	}
 }
 
@@ -136,13 +136,14 @@ func solvePart2(filename string) int {
 
 	numbers := make(map[int]struct{}, 0)
 	seen := make(map[int][]Button, 0)
-	iterateButtons2(make([]Button, 0), buttons, 0, seen, numbers)
+	iterateButtons2(buttons, 0, seen, numbers)
 
 	ans := 0
 	for k := range numbers {
 		ans += k
 	}
 
+	fmt.Println(len(numbers))
 	fmt.Println("Part 2 took: ", time.Since(start))
 	return ans
 }
